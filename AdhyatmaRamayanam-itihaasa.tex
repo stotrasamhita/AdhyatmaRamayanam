@@ -1,0 +1,31 @@
+% !TeX program = XeLaTeX
+% Ornate Kindle Scribe edition. Design: ../itihaasa-styles/itihaasa.sty  Build: bash ../itihaasa-styles/build.sh
+\documentclass[oneside,12pt]{book}
+\usepackage{../itihaasa-styles/itihaasa}
+
+% closing lines, as in preamble.tex, with the same running totals
+\newcounter{totalshlokas}\newcounter{kandashlokas}
+\newcommand{\addtotals}{\addtocounter{totalshlokas}{\value{shlokacount}}\addtocounter{kandashlokas}{\value{shlokacount}}}
+\newcommand{\sargaend}[3]{\par\nobreak\vskip10pt{\centering\color{accent}\fs{12.5}{17}#3\par}\vskip-6pt
+  \colophon{॥इति श्रीमदध्यात्मरामायणे उमामहेश्वरसंवादे #1~#2~सर्गः॥\devanumber{\value{secno}}॥}}
+\newcommand{\itibala}[2]{\addtotals\sargaend{#1}{#2}{आदितः श्लोकाः — \devanumber{\value{totalshlokas}}}}
+\newcommand{\iti}[2]{\addtotals\sargaend{#1}{#2}{आदितः श्लोकाः — \devanumber{\value{totalshlokas}}\qquad #1 आदितः श्लोकाः — \devanumber{\value{kandashlokas}}}}
+\newcommand{\itikanda}[1]{\parvaend{#1}}
+
+\begin{document}\bodysize
+\opener{॥ श्रीः ॥}{अध्यात्मरामायणम्}{}
+\storycontents
+\renewcommand{\Book}{श्रीमदध्यात्मरामायणम्}
+\begingroup\let\chapt\sect
+\inputbook{TeX/Mahatmyam}
+\endgroup
+\let\itxkanda\kanda \renewcommand{\kanda}[1]{\setcounter{kandashlokas}{0}\itxkanda{#1}}
+\let\chapt\kanda
+\inputbook{TeX/BalaKanda}
+\inputbook{TeX/AyodhyaKanda}
+\inputbook{TeX/AranyaKanda}
+\inputbook{TeX/KishkindhaKanda}
+\inputbook{TeX/SundaraKanda}
+\inputbook{TeX/YuddhaKanda}
+\inputbook{TeX/UttaraKanda}
+\end{document}
